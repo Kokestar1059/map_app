@@ -9,6 +9,11 @@ loginCheck();
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>地図投稿アプリ</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+    #map { height: calc(100vh - 57px); }
+</style>
 </head>
 <body class="bg-gray-100" data-user-id="<?= (int) $_SESSION['user_id'] ?>">
 <header class="bg-white shadow px-4 py-3 flex items-center justify-between">
@@ -20,8 +25,9 @@ loginCheck();
         <a href="logout.php" class="text-blue-600 hover:underline">ログアウト</a>
     </div>
 </header>
-<main class="p-4">
-    <p>地図UIは今後実装予定です。</p>
+<main>
+    <div id="map"></div>
 </main>
+<script src="assets/map.js"></script>
 </body>
 </html>
