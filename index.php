@@ -15,7 +15,7 @@ loginCheck();
     #map { height: calc(100vh - 57px); }
 </style>
 </head>
-<body class="bg-gray-100" data-user-id="<?= (int) $_SESSION['user_id'] ?>">
+<body class="bg-gray-100" data-user-id="<?= (int) $_SESSION['user_id'] ?>" data-is-admin="<?= $_SESSION['role_name'] === 'admin' ? '1' : '0' ?>">
 <header class="bg-white shadow px-4 py-3 flex items-center justify-between">
     <span><?= h($_SESSION['user_name']) ?> さん</span>
     <div class="space-x-4">
@@ -67,6 +67,10 @@ loginCheck();
             </div>
             <div class="mb-4">
                 <label class="block text-sm font-medium mb-1">画像を変更（任意）</label>
+                <div id="edit-post-current-image-wrap" class="hidden mb-2">
+                    <p class="text-xs text-gray-500 mb-1">現在の画像（未選択のまま更新すると保持されます）</p>
+                    <img id="edit-post-current-image" src="" alt="現在の画像" class="w-full h-32 object-cover rounded">
+                </div>
                 <input type="file" name="image" accept="image/*" class="w-full">
             </div>
             <div class="flex justify-end space-x-2">

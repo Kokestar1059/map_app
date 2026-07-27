@@ -14,12 +14,13 @@ function escapeHtml(str) {
 }
 
 const currentUserId = Number(document.body.dataset.userId);
+const isAdmin = document.body.dataset.isAdmin === '1';
 
 function buildPopupContent(post) {
     const image = post.image_path
         ? `<img src="${escapeHtml(post.image_path)}" alt="" class="w-full h-32 object-cover rounded mb-2">`
         : '';
-    const actions = Number(post.user_id) === currentUserId
+    const actions = (isAdmin || Number(post.user_id) === currentUserId)
         ? `
         <div class="flex space-x-3 mt-2">
             <button type="button" class="post-edit-btn text-xs text-blue-600 hover:underline">編集</button>
@@ -86,6 +87,8 @@ const editPostId = document.getElementById('edit-post-id');
 const editPostContent = document.getElementById('edit-post-content');
 const editPostLatitude = document.getElementById('edit-post-latitude');
 const editPostLongitude = document.getElementById('edit-post-longitude');
+const editPostCurrentImageWrap = document.getElementById('edit-post-current-image-wrap');
+const editPostCurrentImage = document.getElementById('edit-post-current-image');
 const deleteForm = document.getElementById('delete-form');
 const deletePostId = document.getElementById('delete-post-id');
 
@@ -94,6 +97,13 @@ function openEditModal(post) {
     editPostContent.value = post.content;
     editPostLatitude.value = post.latitude;
     editPostLongitude.value = post.longitude;
+    if (post.image_path) {
+        editPostCurrentImage.src = post.image_path;
+        editPostCurrentImageWrap.classList.remove('hidden');
+    } else {
+        editPostCurrentImage.src = '';
+        editPostCurrentImageWrap.classList.add('hidden');
+    }
     editModal.classList.remove('hidden');
     editModal.classList.add('flex');
 }

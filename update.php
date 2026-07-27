@@ -18,11 +18,18 @@ if (!ctype_digit((string) $id) || $content === '' || !is_numeric($latitude) || !
 }
 
 $pdo = db_conn();
+$isAdmin = ($_SESSION['role_name'] ?? null) === 'admin';
 
-// 所有者チェックのため事前に自分の投稿かどうかをWHERE句で確認する（hiddenのuser_idは信用しない）
-$stmt = $pdo->prepare('SELECT image_path FROM posts WHERE id = :id AND user_id = :user_id');
+// 所有者チェックのため事前に自分の投稿かどうかをWHERE句で確認する（hiddenのuser_idは信用しない）。
+// admin はセッションのrole_nameで判定した上で全投稿を対象にする。
+$ownerSql = $isAdmin
+    ? 'SELECT image_path FROM posts WHERE id = :id'
+    : 'SELECT image_path FROM posts WHERE id = :id AND user_id = :user_id';
+$stmt = $pdo->prepare($ownerSql);
 $stmt->bindValue(':id', $id, PDO::PARAM_INT);
-$stmt->bindValue(':user_id', $_SESSION['user_id'], PDO::PARAM_INT);
+if (!$isAdmin) {
+    $stmt->bindValue(':user_id', $_SESSION['user_id'], PDO::PARAM_INT);
+}
 $stmt->execute();
 $post = $stmt->fetch();
 
@@ -68,15 +75,20 @@ if (!empty($_FILES['image']['tmp_name'])) {
     $imagePath = 'img/' . $fileName;
 }
 
-$sql = 'UPDATE posts SET content = :content, image_path = :image_path, latitude = :latitude, longitude = :longitude
-        WHERE id = :id AND user_id = :user_id';
-$stmt = $pdo->prepare($sql);
+$updateSql = $isAdmin
+    ? 'UPDATE posts SET content = :content, image_path = :image_path, latitude = :latitude, longitude = :longitude
+       WHERE id = :id'
+    : 'UPDATE posts SET content = :content, image_path = :image_path, latitude = :latitude, longitude = :longitude
+       WHERE id = :id AND user_id = :user_id';
+$stmt = $pdo->prepare($updateSql);
 $stmt->bindValue(':content', $content, PDO::PARAM_STR);
 $stmt->bindValue(':image_path', $imagePath, $imagePath === null ? PDO::PARAM_NULL : PDO::PARAM_STR);
 $stmt->bindValue(':latitude', $latitude);
 $stmt->bindValue(':longitude', $longitude);
 $stmt->bindValue(':id', $id, PDO::PARAM_INT);
-$stmt->bindValue(':user_id', $_SESSION['user_id'], PDO::PARAM_INT);
+if (!$isAdmin) {
+    $stmt->bindValue(':user_id', $_SESSION['user_id'], PDO::PARAM_INT);
+}
 $stmt->execute();
 
 header('Location: index.php');
