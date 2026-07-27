@@ -33,3 +33,25 @@ fetch('api_select.php')
                 .bindPopup(buildPopupContent(post));
         });
     });
+
+const postModal = document.getElementById('post-modal');
+const postLatitudeInput = document.getElementById('post-latitude');
+const postLongitudeInput = document.getElementById('post-longitude');
+
+function openPostModal(lat, lng) {
+    postLatitudeInput.value = lat;
+    postLongitudeInput.value = lng;
+    postModal.classList.remove('hidden');
+    postModal.classList.add('flex');
+}
+
+function closePostModal() {
+    postModal.classList.add('hidden');
+    postModal.classList.remove('flex');
+}
+
+map.on('click', (e) => {
+    openPostModal(e.latlng.lat, e.latlng.lng);
+});
+
+document.getElementById('post-modal-cancel').addEventListener('click', closePostModal);
