@@ -71,7 +71,7 @@ loginCheck();
                     <p class="text-xs text-gray-500 mb-1">現在の画像（未選択のまま更新すると保持されます）</p>
                     <img id="edit-post-current-image" src="" alt="現在の画像" class="w-full h-32 object-cover rounded">
                 </div>
-                <input type="file" name="image" accept="image/*" class="w-full">
+                <input type="file" name="image" id="edit-post-image" accept="image/*" class="w-full">
             </div>
             <div class="flex justify-end space-x-2">
                 <button type="button" id="edit-modal-cancel" class="px-4 py-2 rounded border">キャンセル</button>

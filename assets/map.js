@@ -89,6 +89,7 @@ const editPostLatitude = document.getElementById('edit-post-latitude');
 const editPostLongitude = document.getElementById('edit-post-longitude');
 const editPostCurrentImageWrap = document.getElementById('edit-post-current-image-wrap');
 const editPostCurrentImage = document.getElementById('edit-post-current-image');
+const editPostImageInput = document.getElementById('edit-post-image');
 const deleteForm = document.getElementById('delete-form');
 const deletePostId = document.getElementById('delete-post-id');
 
@@ -97,6 +98,7 @@ function openEditModal(post) {
     editPostContent.value = post.content;
     editPostLatitude.value = post.latitude;
     editPostLongitude.value = post.longitude;
+    editPostImageInput.value = '';
     if (post.image_path) {
         editPostCurrentImage.src = post.image_path;
         editPostCurrentImageWrap.classList.remove('hidden');
@@ -114,3 +116,13 @@ function closeEditModal() {
 }
 
 document.getElementById('edit-modal-cancel').addEventListener('click', closeEditModal);
+
+// 更新前に選択した画像をプレビューし、差し替わったことがその場でわかるようにする
+editPostImageInput.addEventListener('change', () => {
+    const file = editPostImageInput.files[0];
+    if (!file) {
+        return;
+    }
+    editPostCurrentImage.src = URL.createObjectURL(file);
+    editPostCurrentImageWrap.classList.remove('hidden');
+});
