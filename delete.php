@@ -49,5 +49,5 @@ if ($post['image_path'] !== null && file_exists(__DIR__ . '/' . $post['image_pat
     unlink(__DIR__ . '/' . $post['image_path']);
 }
 
-header('Location: index.php');
+header('Location: ' . ($isAdmin ? 'admin.php' : 'index.php'));
 exit;
