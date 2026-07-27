@@ -1,0 +1,7 @@
+config.php
+hash_gen.php
+img/*
+!img/.gitkeep
+!img/.htaccess
+.DS_Store
+*.log
