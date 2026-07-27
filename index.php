@@ -28,6 +28,29 @@ loginCheck();
 <main>
     <div id="map"></div>
 </main>
+
+<div id="post-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[1000]">
+    <div class="bg-white rounded-lg shadow-lg w-11/12 max-w-md p-6">
+        <h2 class="text-lg font-bold mb-4">投稿する</h2>
+        <form action="insert.php" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="latitude" id="post-latitude">
+            <input type="hidden" name="longitude" id="post-longitude">
+            <div class="mb-3">
+                <label class="block text-sm font-medium mb-1">本文</label>
+                <textarea name="content" required rows="4" class="w-full border rounded px-2 py-1"></textarea>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-1">画像（任意）</label>
+                <input type="file" name="image" accept="image/*" class="w-full">
+            </div>
+            <div class="flex justify-end space-x-2">
+                <button type="button" id="post-modal-cancel" class="px-4 py-2 rounded border">キャンセル</button>
+                <button type="submit" class="px-4 py-2 rounded bg-blue-600 text-white">投稿</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <script src="assets/map.js"></script>
 </body>
 </html>
